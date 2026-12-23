@@ -21,7 +21,7 @@ Independent Nigerian news publication and private newsroom platform.
 ## First production startup
 The first owner account must be created before the public admin interface becomes available. Production startup runs `scripts/bootstrap-owner.ts` before Next.js begins listening. Set `OWNER_EMAIL` and `OWNER_PASSWORD` as private server environment variables. The bootstrap fails closed in production if these values are missing. Never put them in source code or a public environment variable.
 
-After the owner signs in, create the one client account in Users and set its role to `client`. Add other newsroom staff with their appropriate roles. The client account must be created by the owner; public self-registration is not enabled.
+After the owner signs in, create the one client account in Users and set its role to `client`. Set `CLIENT_EMAIL` to that exact account email in the private server environment. PIN issuance and activation are restricted to that account. Add other newsroom staff with their appropriate roles. The client account must be created by the owner; public self-registration is not enabled.
 
 ## Environment variables
 Copy `.env.example` to `.env` locally. Production values belong in the hosting provider's secret environment settings.
@@ -29,7 +29,7 @@ Copy `.env.example` to `.env` locally. Production values belong in the hosting p
 ## Local setup
 1. Use Node.js 24.22.3 or newer and PostgreSQL.
 2. Run `npm install`.
-3. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, `OWNER_EMAIL` and `OWNER_PASSWORD`.
+3. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, `OWNER_EMAIL`, `OWNER_PASSWORD` and `CLIENT_EMAIL`.
 4. Run `npm run dev` for local development.
 5. Run `npm run build` and `npm start` for a production-like run.
 
