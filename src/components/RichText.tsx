@@ -1,0 +1,1 @@
+import {RichText as LexicalRichText} from '@payloadcms/richtext-lexical/react'; export default function RichText({data}:{data:any}){if(!data)return null;return <div className="article-body"><LexicalRichText data={data}/></div>}
