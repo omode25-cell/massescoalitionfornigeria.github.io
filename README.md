@@ -1,43 +1,34 @@
-# Masses Coalition of Nigeria
+# Masses Coalition of Nigeria — Public Website
 
-Independent Nigerian news publication and private newsroom platform.
+This repository now publishes the public-facing static newsroom on GitHub Pages.
 
-## Application architecture
-- Next.js App Router public website
-- Payload CMS newsroom and authenticated administration
-- PostgreSQL database
-- Lexical rich-text article editor
-- Server-validated, account-bound Advanced Access licences
+## Public website
+- GitHub Pages: https://omode25-cell.github.io/massescoalitionfornigeria.github.io/
+- Intended canonical domain: https://massescoalitionfornigeria.com (DNS and custom-domain activation remain separate deployment tasks).
 
-## Access model
-- Public visitors can browse published stories and public navigation.
-- Only the authenticated client account can see the activation screen and enter its PIN.
-- The owner has a separate private licence page at `/owner/licensing`; owner authentication is checked on the server.
-- The owner issues a one-time PIN only after manually verifying payment.
-- PINs are generated on the server and stored as salted scrypt hashes. The raw PIN is returned once and must be delivered privately.
-- Activation checks the authenticated client identity, payment-verification flag, PIN hash, one-time status and expiry. Protected newsroom operations also check an active licence on the server.
-- Editorial hooks prevent contributor/journalist roles from directly publishing or approving stories.
+## Main application and secure newsroom
+The full application source and secure backend foundation are maintained in:
+https://github.com/omode25-cell/massescoalitionfornigeria
 
-## First production startup
-The first owner account must be created before the public admin interface becomes available. Production startup runs `scripts/bootstrap-owner.ts` before Next.js begins listening. Set `OWNER_EMAIL` and `OWNER_PASSWORD` as private server environment variables. The bootstrap fails closed in production if these values are missing. Never put them in source code or a public environment variable.
+The public GitHub Pages website is static. It must never contain database credentials, owner passwords, private PINs, authentication secrets or privileged CMS operations. The Payload CMS, PostgreSQL database, editorial accounts, access permissions, licensing and private administration must run on a secure server host such as Render.
 
-After the owner signs in, create the one client account in Users and set its role to `client`. Set `CLIENT_EMAIL` to that exact account email in the private server environment. PIN issuance and activation are restricted to that account. Add other newsroom staff with their appropriate roles. The client account must be created by the owner; public self-registration is not enabled.
+## Public site contents
+- Responsive editorial homepage and navigation
+- Politics, economy, security, education, health, society, culture and business sections
+- Search across published launch-edition articles
+- Readable article briefings with source links, dates and editorial transparency notes
+- About, editorial standards, corrections, privacy, authors and contact-information pages
+- Sitemap, robots instructions and branded not-found page
+- GitHub Actions deployment to GitHub Pages
 
-## Environment variables
-Copy `.env.example` to `.env` locally. Production values belong in the hosting provider's secret environment settings.
+## Editorial transparency
+The launch edition contains source-based public-interest briefings that link to the original reports and official documents. They are not presented as exclusive MCN field reporting. The public website does not fabricate named reporters, organisation contact details, comments, newsletter subscriptions or analytics.
 
-## Local setup
-1. Use Node.js 24.22.3 or newer and PostgreSQL.
-2. Run `npm install`.
-3. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, `OWNER_EMAIL`, `OWNER_PASSWORD` and `CLIENT_EMAIL`.
-4. Run `npm run dev` for local development.
-5. Run `npm run build` and `npm start` for a production-like run.
+## Features awaiting secure service configuration
+Newsletter delivery, moderated comments, live readership analytics, journalist accounts, editorial assignment and approval workflows, media library, scheduled publishing, PIN activation and private owner administration require the secure backend and provider integrations. They are not represented as active on GitHub Pages.
 
-## SEO and editorial independence
-Technical foundations include article-specific metadata, canonical URL fields, NewsArticle JSON-LD, crawlable article URLs, robots rules and an automatically generated sitemap. Search Console/Bing Webmaster verification and live indexing analytics still require the publisher's own verified accounts and deployment domain. Search ranking or first-page placement cannot be guaranteed.
-No Google/news-channel ingestion, scraping, copying or third-party news feed is configured. Stories are entered by the authorised newsroom.
+## Deploy
+Pushes to `main` run `.github/workflows/pages.yml`. In GitHub repository Settings → Pages, the publishing source must be set to **GitHub Actions**. Check the Actions run and the Pages deployment URL after each release.
 
-## Not yet completed
-Production deployment, verified domain/DNS/HTTPS, live database, Google Search Console/Bing integrations, newsletter delivery, moderated comments, complete search/filter UX, full editorial assignment/revision dashboard extensions, analytics dashboards and APK build/release pipeline remain to be configured or implemented. Do not treat the current repository scaffold as a live production system until these are completed and tested.
-
-This project is independent of EPHINTA. Do not reuse its services, database, credentials or deployment.
+## Separation
+This project is independent of EPHINTA. Do not reuse its database, services, credentials or deployment configuration.
