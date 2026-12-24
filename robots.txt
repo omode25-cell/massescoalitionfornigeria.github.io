@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omode25-cell.github.io/massescoalitionfornigeria.github.io/sitemap.xml
